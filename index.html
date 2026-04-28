@@ -1,0 +1,369 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para ti ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    background: radial-gradient(circle, #020024, #000);
+    font-family: Arial, sans-serif;
+}
+
+/* 🔐 BLOQUEO */
+#bloqueo {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: black;
+    color: white;  
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+/* Oculto */
+.oculto { display: none; }
+
+/* Estrellas */
+.estrella {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+}
+
+/* Corazón */
+.corazon-centro {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    font-size: 50px;
+    transform: translate(-50%, -50%);
+    animation: latido 1s infinite;
+}
+
+@keyframes latido {
+    50% { transform: translate(-50%, -50%) scale(1.3); }
+}
+
+/* Nombre */
+.nombre {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    top: 5%;
+    font-size: 32px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #fff;
+
+    /* 💎 NEÓN REAL */
+    text-shadow:
+        0 0 5px #ff4d6d,
+        0 0 10px #ff4d6d,
+        0 0 20px #ff4d6d,
+        0 0 40px #ff1a4d,
+        0 0 80px #ff1a4d;
+
+    /* 🔥 ANIMACIÓN PRO */
+    animation: neonFlicker 2s infinite alternate,
+               floatTikTok 4s infinite ease-in-out;
+}
+
+/* ✨ PARPADEO NEÓN REAL */
+@keyframes neonFlicker {
+    0%, 18%, 22%, 25%, 53%, 57%, 100% {
+        opacity: 1;
+        text-shadow:
+            0 0 5px #ff4d6d,
+            0 0 10px #ff4d6d,
+            0 0 20px #ff4d6d,
+            0 0 40px #ff1a4d,
+            0 0 80px #ff1a4d;
+    }
+
+    20%, 24%, 55% {
+        opacity: 0.4;
+        text-shadow: none;
+    }
+}
+
+/* 🎯 MOVIMIENTO SUAVE (estilo TikTok) */
+@keyframes floatTikTok {
+    0% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-12px) scale(1.05);
+    }
+    100% {
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Botones */
+.boton {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 20px;
+    background: pink;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+/* 💖 MENSAJE BONITO */
+.mensaje {
+    position: absolute;
+    top: 23%;
+    width:45%;
+    left: 23%;
+    text-align: center;
+    color: white;
+    font-size: 18px;
+    line-height: 1.6;
+    background: rgba(255,255,255,0.08);
+    padding: 15px;
+    border-radius: 15px;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 0 15px rgba(255,192,203,0.5);
+    animation: aparecer 1s ease;
+}
+
+@keyframes aparecer {
+    from {opacity:0; transform: translateY(20px);}
+    to {opacity:1;}
+}
+
+/* Fotos flotantes */
+.foto {
+    position: absolute;
+    width: 90px;
+    border-radius: 10px;
+    animation: flotar 6s infinite ease-in-out;
+}
+
+@keyframes flotar {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+/* 💥 partículas */
+.particula {
+    position: absolute;
+    font-size: 20px;
+    animation: explotar 2s forwards;
+}
+
+@keyframes explotar {
+    to {
+        transform: translateY(-200px) scale(0.5);
+        opacity: 0;
+    }
+}
+
+/* 🎬 final */
+#final {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: black;
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 🎥 video */
+video {
+    width:30%;
+    height: 70%;
+    object-fit: cover;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔐 CONTRASEÑA -->
+<div id="bloqueo">
+    <h2>💖 Ingresa la Clave 💖</h2>
+    <input type="password" id="clave">
+    <button onclick="verificar()">Entrar</button>
+<p style="opacity:0.6; font-size:14px;">
+💭 Pista: El día en que empezó todo...</p>
+</div>
+
+<!-- 🌌 CONTENIDO -->
+<div id="contenido" class="oculto">
+
+<div class="nombre">Para el amor de mi vida 💖<br>TUTI 💖</div>
+<div class="corazon-centro">❤️</div>
+
+<div class="mensaje" id="mensaje"></div>
+
+<button class="boton" style="bottom:100px;" onclick="siguienteMensaje()">
+💌 Siguiente mensaje
+</button>
+
+<button class="boton" style="bottom:40px;" onclick="reproducirMusica()">
+🎵 Música
+</button>
+
+<!-- 📸 FOTOS -->
+<img src="imagen.png" class="foto" style="top:15%; left:2%;">
+<img src="imagen1.png" class="foto" style="top:46%; right:2%;">
+<img src="imagen2.png" class="foto" style="top:46%; left:2%;">
+<img src="imagen3.png" class="foto" style="top:76%; left:2%;">
+<img src="imagen4.png" class="foto" style="top:15%; right:2%;">
+<img src="imagen5.png" class="foto" style="top:76%; right:2%;">
+
+<audio id="musica" loop>
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+<!-- 🎬 FINAL CON VIDEO -->
+<div id="final">
+    <video id="videoFinal" playsinline>
+        <source src="video.mp4" type="video/mp4">
+    </video>
+</div>
+
+<script>
+
+/* 🔐 ACCESO */
+function verificar() {
+    let clave = document.getElementById("clave").value;
+
+    if (clave === "21") {
+        document.getElementById("bloqueo").style.display = "none";
+        document.getElementById("contenido").classList.remove("oculto");
+    } else {
+        alert("Clave incorrecta 💔");
+    }
+}
+
+/* ⭐ ESTRELLAS */
+for (let i = 0; i < 150; i++) {
+    let e = document.createElement("div");
+    e.className = "estrella";
+    e.style.top = Math.random()*window.innerHeight+"px";
+    e.style.left = Math.random()*window.innerWidth+"px";
+    document.body.appendChild(e);
+}
+
+/* 🎵 MÚSICA */
+function reproducirMusica() {
+    document.getElementById("musica").play().catch(()=>{
+        alert("Toca la pantalla primero 💖");
+    });
+}
+
+/* 💌 MENSAJES LARGOS */
+let mensajes = [
+
+`Hola Cariño ❤️<br><br>
+Sé que no te gustan mucho este tipo de cosas...<br>
+tan cursis, tan llenas de palabras... <br>
+pero hoy senti la necesidad de hacerlo por <br> 
+todo lo que significas para mi...`,
+
+`y lo agradecido que estoy💖 recuerdo cuando<br>
+te conocí...casi no hablabamos, y aun así,<br>
+cuando lo hacíamos, me sentia comodo, como <br>
+si te llevara conociendo toda la vida, <br>
+sin miedo, sin dudas solo paz ...💫💖`,
+
+`Esa tranquidad fue la que me empujó a acercarme, <br>
+aunque muchas veces no supiera que decir, aunque <br>
+el silencio me ganara... yo solo queria estar ahí,<br>
+de saber mas de ti,<br> y sin darme cuenta me estaba...<br>
+enamorardo de ti,...💖💫`,
+
+`Tal vez no seas conciente del impacto que tuviste <br>
+en mi vida, de lo mucho que cambiaste en mí <br>
+sin hacer ruido...aunque fue algo compliado y confudo,<br>
+y aun así... me salvaste, y eso, te lo voy <br>
+agradecer simpre...💕`,
+
+`No busco imprecionarte con palabras perfectas, <br>
+solo quiero que sientas todo lo siento por ti, <br>
+porque hay personas que pasan, y otras que quedan <br>
+marcadas en el alma...y tú cambiaste algo en mi <br>
+para siempre 💖`,
+
+`Aunque estemos lastimados por la vida, y tal vez no pueda <br>
+borrar tu pasado o tu dolor, quiero que sepas que siempre <br>
+voy ha estar, en silencio si hace falta..., <br>
+pero presente... espernado verte sonreir, crecer y 
+triunfar... 🌸💕`,
+
+`Eres admirable, y aunque yo, no sea la mejor persona del mundo,<br>
+ay algo de lo que estoy completamente seguro, del que siguas <br>
+siendo tu, mi persona favorita, mi paz y el lugar donde quiero <br>
+quedarme... 💫🌸`,
+
+`y aunque la vida no nos haya dado el final que soñamos, <br>
+yo sigo aquí, queriéndote sin arrepentimientos, sin excusas... <br>
+solo con la esperanza de que algún día vuelvas a mirarme <br>
+como antes...✨`,
+
+`Y si en esta vida no se pudo... <br>
+estoy seguro de que en ota nos volveremos a encontrar... ❤️ <br>
+y esta vez... te juro no te dejare ir <br>
+sin importar lo que pase yo seguire volviendo a ti  💖`,
+
+`para tuti, mi amor, mi reina, mi amor de otra vida... 💖`,
+
+`Te amo con todo mi corazón, y aunque no pueda demostrartelo <br><br>
+
+att: Miky ❤️`,
+
+];
+
+let i = 0;
+
+function siguienteMensaje(){
+    let box = document.getElementById("mensaje");
+    box.innerHTML = mensajes[i];
+    i++;
+
+    if(i >= mensajes.length){
+        explosionFinal();
+    }
+}
+
+/* 💥 EXPLOSIÓN + VIDEO */
+function explosionFinal(){
+    for(let i=0;i<50;i++){
+        let p=document.createElement("div");
+        p.className="particula";
+        p.innerHTML="💖";
+        p.style.left=Math.random()*window.innerWidth+"px";
+        p.style.top=window.innerHeight+"px";
+        document.body.appendChild(p);
+        setTimeout(()=>p.remove(),2000);
+    }
+
+    setTimeout(()=>{
+        contenido.style.display="none";
+        final.style.display="flex";
+        document.getElementById("videoFinal").play().catch(()=>{});
+    },2000);
+}
+
+</script>
+
+</body>
+</html>
+```
+
